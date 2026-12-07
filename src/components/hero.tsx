@@ -22,7 +22,7 @@ const HeroUi = () => {
             <ScrollView style={{ ...styles.horizontalScroll }} horizontal showsHorizontalScrollIndicator={false}>
                 {
                     Array.from({ length: 7 }).map((_, index) => (
-                        <View style={{ gap: 10, alignItems: "center", marginRight: 20 }}>
+                        <View key={index} style={{ gap: 10, alignItems: "center", marginRight: 20 }}>
                             <View style={{ width: "52", height: "52", padding: 10, backgroundColor: "#F2F4F5", borderRadius: 50, alignItems: "center", justifyContent: "center" }}>
                                 <Image source={require("@/assets/images/Rainy.png")} style={{ width: "32", height: "28", objectFit: "contain" }} />
                             </View>
