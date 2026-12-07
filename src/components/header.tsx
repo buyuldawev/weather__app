@@ -20,11 +20,11 @@ HeaderUi.displayName = "HeaderUI"
 
 const styles = StyleSheet.create({
     header: {
-        backgroundColor: '#f5f5f5',
+        backgroundColor: 'white',
         flexDirection: 'row',
         justifyContent: "space-between",
         alignItems: 'center',
-        paddingVertical: 20,
+        paddingVertical: 15,
         paddingHorizontal: 17.5,
         marginTop: 30,
     },

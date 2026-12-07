@@ -1,6 +1,7 @@
 
 import HeaderUi from "@/components/header";
 import HeroUi from "@/components/hero";
+import WeatherUi from "@/components/weather";
 import { ScrollView, StyleSheet } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { baseStyles } from "./_base";
@@ -12,6 +13,7 @@ export default function HomeScreen() {
 
       <ScrollView style={[styles.content, baseStyles.container]}>
         <HeroUi />
+        <WeatherUi />
       </ScrollView>
     </GestureHandlerRootView>
   );
@@ -20,7 +22,7 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: '#fff',
   },
   content: {
     flex: 1,

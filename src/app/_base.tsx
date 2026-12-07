@@ -2,7 +2,7 @@ import { StyleSheet } from "react-native";
 
 export const baseStyles = StyleSheet.create({
   container: {
-    padding: 17.5
+    paddingHorizontal: 17.5,
   },
 
   title: {
@@ -18,6 +18,12 @@ export const baseStyles = StyleSheet.create({
   text: {
     fontSize: 16,
     fontWeight: "normal",
-  }
+  },
+
+  section: {
+    borderBottomWidth: 1,
+    borderBottomColor: "#E0E1E6",
+    paddingVertical: 20,
+  },    
 
 })
