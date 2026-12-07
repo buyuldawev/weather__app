@@ -2,12 +2,24 @@ import HeaderUi from "@/components/header";
 import HeroUi from "@/components/hero";
 import WeatherUi from "@/components/weather";
 import { BlurView } from "expo-blur";
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TextInput, View } from "react-native";
+import { useCallback, useState } from "react";
+import { KeyboardAvoidingView, Platform, RefreshControl, ScrollView, StyleSheet, TextInput, View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { baseStyles } from "./_base";
 
 export default function HomeScreen() {
-  console.log(Platform);
+  const [refreshing, setRefreshing] = useState(false);
+
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+
+    try {
+      // API ma'lumotlarini qayta yuklash
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+    } finally {
+      setRefreshing(false);
+    }
+  }, []);
 
   return (
 
@@ -24,6 +36,14 @@ export default function HomeScreen() {
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={onRefresh}
+              tintColor="#295FB5"
+              colors={["#295FB5"]}
+            />
+          }
         >
           <HeroUi />
           <WeatherUi />
