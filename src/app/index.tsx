@@ -46,7 +46,6 @@ export default function HomeScreen() {
           }
         >
           <HeroUi />
-          <HeroUi />
           <WeatherUi />
         </ScrollView>
 
