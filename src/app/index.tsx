@@ -1,9 +1,10 @@
 import HeaderUi from "@/components/header";
 import HeroUi from "@/components/hero";
 import WeatherUi from "@/components/weather";
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { BlurView } from "expo-blur";
 import { useCallback, useState } from "react";
-import { KeyboardAvoidingView, Platform, RefreshControl, ScrollView, StyleSheet, TextInput, View } from "react-native";
+import { KeyboardAvoidingView, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, TextInput, View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { baseStyles } from "./_base";
 
@@ -22,7 +23,6 @@ export default function HomeScreen() {
   }, []);
 
   return (
-
     <GestureHandlerRootView style={styles.root}>
       <KeyboardAvoidingView
         style={{ flex: 1 }}
@@ -46,16 +46,27 @@ export default function HomeScreen() {
           }
         >
           <HeroUi />
+          <HeroUi />
           <WeatherUi />
         </ScrollView>
 
         <View>
-          <BlurView intensity={25} style={styles.searchBar}>
+          <BlurView intensity={25} tint="systemUltraThinMaterial" style={styles.searchBar}>
             <TextInput
               style={styles.input}
               placeholder="Search..."
               placeholderTextColor="#888"
             />
+            <Pressable
+              style={({ pressed }) => [
+                styles.button,
+                pressed && styles.buttonPressed,
+              ]}
+              onPress={() => { }}
+              android_ripple={{ color: "#ffffff40" }}
+            >
+              <MaterialIcons name="location-pin" size={24} color="white" />
+            </Pressable>
           </BlurView>
         </View>
       </KeyboardAvoidingView>
@@ -89,12 +100,31 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     borderWidth: 1,
     borderColor: "#ffffff30",
+    flexDirection: "row",
+    padding: 5,
+    paddingRight: 7.5, 
+    alignItems: "center",
   },
 
   input: {
-    width: "100%",
+    flex: 1,
     height: "100%",
     paddingHorizontal: 20,
     color: "#000",
+  },
+
+  button: {
+    width: 40,
+    height: 40,
+    backgroundColor: "#007AFF",
+    justifyContent: "center",
+    alignItems: "center",
+    borderRadius: 50,
+    overflow: "hidden",
+  },
+
+  buttonPressed: {
+    opacity: 0.6,
+    transform: [{ scale: 0.95 }],
   },
 });
